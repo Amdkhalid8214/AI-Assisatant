@@ -1,0 +1,227 @@
+/* General Styles */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    display: flex; /* Use flexbox for centering */
+    justify-content: center; /* Center horizontally */
+    align-items: center;     /* Center vertically */
+    min-height: 100vh;       /* Ensure body takes full viewport height */
+    background-color: #222831; /* Fallback if iframe doesn't load */
+    background-size: cover;
+    background-position: center;
+    color: #F8F8F8;
+    overflow: hidden; /* Prevent scrollbars from iframe or other elements */
+    position: relative; /* Crucial for positioning the iframe and container with z-index */
+}
+
+/* Style for the Spline iframe background */
+#splineBackground {
+    position: absolute; /* Position it absolutely relative to the body */
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1; /* Place it behind all other content */
+    border: none; /* Remove default iframe border */
+}
+
+.chatbot-container {
+    /* Existing styles for appearance */
+    background-color: rgba(217, 203, 244, 0.354); /* Slightly transparent to see background */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 
+                0 0 0 2px rgba(0, 0, 0, 0.1); 
+    width: 90%;
+    max-width: 500px;
+    height: 630px; /* Fixed height for the chat window */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Ensures rounded corners are respected for content inside */
+
+    /* Critical for ensuring it's on top and centered */
+    z-index: 1; /* Explicitly place it ABOVE the Spline iframe (which is z-index: -1) */
+    position: relative; /* Important for z-index to work on the container itself */
+    /* No need for top/left/margin-top etc. because flexbox in body handles centering */
+}
+
+/* Header */
+.chat-header {
+    background-color: #2F363F; /* Dark Charcoal for header */
+    color: #FFFFFF;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2); /* Subtle separator */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2); /* Shadow for header lift */
+}
+
+.chat-header h1 {
+    margin: 0;
+    font-size: 1.5em;
+    font-weight: 600;
+    margin-left: 15px;
+}
+
+.chat-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Make logo round */
+    object-fit: cover;
+    border: 2px solid #00ADB5; /* Accent border for logo */
+}
+
+/* Messages Area */
+.chat-messages {
+    flex-grow: 1; /* Allows message area to take up remaining space */
+    padding: 20px;
+    overflow-y: auto; /* Scrollable message area */
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Spacing between messages */
+}
+
+/* Custom Scrollbar for Webkit browsers */
+.chat-messages::-webkit-scrollbar {
+    width: 8px;
+}
+.chat-messages::-webkit-scrollbar-track {
+    background: #040800; /* Track matches chat background */
+    border-radius: 10px;
+}
+.chat-messages::-webkit-scrollbar-thumb {
+    background: #5E6C7D; /* Scrollbar thumb color */
+    border-radius: 10px;
+}
+.chat-messages::-webkit-scrollbar-thumb:hover {
+    background: #4A90E2; /* Hover color for thumb */
+}
+
+/* Message Bubbles - FLEXBOX LAYOUT FOR AVATARS */
+.message-wrapper {
+    display: flex;
+    align-items: flex-end; /* Align avatar to bottom of message bubble */
+    gap: 10px; /* Space between avatar and bubble */
+    max-width: 80%; /* Limit bubble width */
+}
+
+.message.bot-wrapper {
+    align-self: flex-start; /* Align bot message block to left */
+}
+
+.message.user-wrapper {
+    align-self: flex-end; /* Align user message block to right */
+    flex-direction: row-reverse; /* Reverse order for user: bubble then avatar */
+}
+
+.message-avatar {
+    width: 35px; /* Size for avatar images */
+    height: 35px;
+    border-radius: 50%; /* Make avatar round */
+    object-fit: cover;
+    flex-shrink: 0; /* Prevent avatar from shrinking */
+}
+
+.message-bubble {
+    padding: 12px 18px;
+    border-radius: 20px; /* Rounded corners for bubbles */
+    line-height: 1.0;
+    word-wrap: break-word;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15); /* Subtle shadow for bubble lift */
+    flex-grow: 1; /* Allow bubble to take available space */
+}
+
+.message-bubble.user {
+    background-color: #6C7A89; /* Muted Steel Blue for user */
+    color: #F8F8F8;
+    border-bottom-right-radius: 5px; /* "Tail" effect */
+}
+
+.message-bubble.bot {
+    background-color: #DCDCDC; /* Light Grey for bot */
+    color: #000507; /* Dark text on light background */
+    border-bottom-left-radius: 5px; /* "Tail" effect */
+}
+
+
+/* Input Area */
+.chat-input-area {
+    padding: 15px 20px;
+    background-color: #2F363F; /* Dark Charcoal, matches header */
+    display: flex;
+    gap: 10px;
+    border-top: 1px solid rgba(0, 0, 0, 0.2); /* Separator */
+}
+
+.chat-input-area input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 25px; /* Pill shape input */
+    background-color: #eaf3ec; /* Very dark charcoal */
+    color: #080000;
+    font-size: 1em;
+    outline: none; /* Remove default focus outline */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3); /* Inner shadow for depth */
+    transition: box-shadow 0.2s ease-in-out; /* Smooth transition on focus */
+}
+
+.chat-input-area input[type="text"]:focus {
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3),
+                0 0 0 2px #4A90E2; /* Blue outline on focus */
+}
+
+.chat-input-area button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px; /* Pill shape buttons */
+    background-color: #00ADB5; /* Vibrant Cyan/Teal accent */
+    color: #FFFFFF;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out, transform 0.1s ease-in-out;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.3); /* Shadow for button lift */
+}
+
+.chat-input-area button:hover {
+    background-color: #008C94; /* Darker Teal on hover */
+}
+
+.chat-input-area button:active {
+    transform: translateY(1px); /* Slight press effect */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3); /* Reduced shadow on press */
+}
+
+/* Typing Indicator (JavaScript will add/remove this) */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+}
+
+.typing-indicator .message-avatar {
+    background-color: transparent; /* No background for the avatar itself */
+}
+
+.typing-indicator .message-bubble {
+    background-color: #DCDCDC; /* Matches bot bubble */
+    color: #222831;
+    font-style: italic;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.typing-indicator span {
+    animation: bounce 1.4s infinite ease-in-out;
+    display: inline-block;
+    opacity: 0;
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: 0s; }
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounce {
+    0%, 80%, 100% { transform: scale(0); opacity: 0; }
+    40% { transform: scale(1); opacity: 1; }
+}
